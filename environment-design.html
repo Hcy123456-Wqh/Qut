@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>环境设计专业 - 青岛理工大学艺术与设计学院</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .env-design-gallery .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+
+        .env-design-gallery .gallery-artwork {
+            background: var(--artwork-bg);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--gallery-shadow);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid var(--artwork-border);
+            display: flex;
+            gap: 40px;
+            align-items: flex-end;
+        }
+
+        .env-design-gallery .gallery-artwork:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--gallery-hover-shadow);
+        }
+
+        .env-design-gallery .artwork-frame {
+            position: relative;
+            padding: 20px;
+            background: var(--artwork-frame-bg);
+            border-radius: 10px;
+            box-shadow: var(--artwork-frame-shadow);
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            flex-shrink: 0;
+            width: 45%;
+            min-width: 380px;
+            margin-bottom: 0;
+        }
+
+        .env-design-gallery .artwork-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .env-design-gallery .artwork-info h3 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 26px;
+            color: var(--artwork-title);
+            margin-bottom: 8px;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .env-design-gallery .artwork-info p.artwork-title {
+            font-size: 15px;
+            color: var(--accent-primary);
+            margin-bottom: 15px;
+            font-style: italic;
+            letter-spacing: 2px;
+            text-align: left;
+            opacity: 0.85;
+        }
+
+        @media (max-width: 900px) {
+            .env-design-gallery .gallery-artwork {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 25px;
+            }
+
+            .env-design-gallery .artwork-frame {
+                width: 100%;
+                min-width: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .env-design-gallery .gallery-artwork {
+                padding: 20px;
+                gap: 20px;
+            }
+
+            .env-design-gallery .zone-name {
+                font-size: 18px;
+                padding: 0 15px;
+            }
+
+            .env-design-gallery .zone-line {
+                max-width: 60px;
+            }
+        }
+    </style>
+</head>
+<body class="page-env">
+    <header>
+        <nav>
+            <div class="nav-brand">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=青岛理工大学校徽，蓝色和金色，圆形设计，简洁现代&image_size=square" alt="校徽" class="small-logo">
+                <span>艺术与设计学院</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">🏠 首页</a></li>
+                <li><a href="environment-design.html" class="active">🎨 环境设计专业</a></li>
+                <li><a href="graduation-exhibition.html">✨ 逐光·绽放毕设展</a></li>
+                <li><a href="tool-art-gallery.html">🛠️ 传统工具美术馆</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="hero" class="hero env-hero">
+        <div class="hero-pattern-dots"></div>
+        <div class="hero-pattern-wave">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                <path fill="rgba(255,255,255,0.1)" d="M0,60 C240,120 480,0 720,60 C960,120 1200,0 1440,60 L1440,120 L0,120 Z"></path>
+                <path fill="rgba(186,230,253,0.15)" d="M0,80 C240,20 480,100 720,80 C960,60 1200,100 1440,80 L1440,120 L0,120 Z"></path>
+            </svg>
+        </div>
+        <div class="hero-decor-circle"></div>
+        <div class="hero-decor-circle"></div>
+        <div class="hero-decor-circle"></div>
+        <div class="hero-decor-circle"></div>
+        <div class="hero-decor-dot"></div>
+        <div class="hero-decor-dot"></div>
+        <div class="hero-decor-dot"></div>
+        <div class="hero-decor-dot"></div>
+        <div class="hero-decor-dot"></div>
+        <div class="hero-decor-dot"></div>
+        <div class="hero-decor-dot"></div>
+        <div class="hero-decor-dot"></div>
+        <div class="hero-decor-line"></div>
+        <div class="hero-decor-line"></div>
+        <div class="hero-decor-line"></div>
+        <div class="hero-decor-ring"></div>
+        <div class="hero-decor-ring"></div>
+        <div class="hero-geometric"></div>
+        <div class="hero-geometric"></div>
+        <div class="hero-geometric"></div>
+        <div class="hero-content">
+            <h1 class="gradient-text">环境设计</h1>
+            <p class="typewriter" data-text="Environmental Design · 创造美好人居">Environmental Design</p>
+        </div>
+    </section>
+
+    <section id="intro" class="program-detail scroll-animate">
+        <div class="container">
+            <div class="detail-content">
+                <div class="hero-image-container scroll-animate-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=环境设计专业封面图，现代建筑与景观设计，室内外空间融合，绿植环绕，木质与石材材质，柔和自然光线，专业建筑设计效果图，高质量渲染，16:9比例，简洁现代，温馨自然，适合大学专业展示&image_size=landscape_16_9" alt="环境设计 · 现代人居空间" class="detail-img carousel-img active">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=现代室内设计空间，开放型布局，木质家具，大落地窗，自然采光，绿植装饰，石材与金属材质，温暖柔和氛围，专业室内设计效果图，高质量渲染，16:9比例，简洁现代&image_size=landscape_16_9" alt="环境设计 · 室内空间设计" class="detail-img carousel-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=现代景观设计，城市公园，绿植层次丰富，木质步道，水景元素，现代景观建筑，自然光影，专业景观设计效果图，高质量渲染，16:9比例，户外公共空间&image_size=landscape_16_9" alt="环境设计 · 景观公共空间" class="detail-img carousel-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=适老化生态设计，老年友好空间，无障碍通道，木质座椅，绿植环绕，温暖自然光线，人性化细节设计，专业建筑设计效果图，高质量渲染，16:9比例，温馨舒适&image_size=landscape_16_9" alt="环境设计 · 适老化生态设计" class="detail-img carousel-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=历史建筑保护与更新，老建筑改造，传统与现代融合，木质结构与玻璃幕墙，文化遗产保护再利用，温暖侧光，专业建筑设计效果图，高质量渲染，16:9比例，历史与现代对话&image_size=landscape_16_9" alt="环境设计 · 建筑遗产保护" class="detail-img carousel-img">
+                    <div class="image-overlay">
+                        <span class="image-caption">AI赋能 · 设计未来人居环境</span>
+                    </div>
+                </div>
+
+                <div class="content-block">
+                    <div class="block-icon">📚</div>
+                    <h2>专业概述</h2>
+                    <div class="content-divider"></div>
+                    <p class="lead-text">环境设计专业(专业代码：130503)是一门普通高等学校本科专业，属设计学类，基本修业年限为四年，授予艺术学学士学位。本专业自1993年开始招生，历经三十余年的深耕发展，已成为国家级一流本科专业建设点，专业实力与办学水平位居全国前列。</p>
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <div class="stat-number">30+</div>
+                            <div class="stat-label">年办学历史</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">A类</div>
+                            <div class="stat-label">软科排名</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">国家级</div>
+                            <div class="stat-label">一流专业</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">硕士点</div>
+                            <div class="stat-label">双学位授权</div>
+                        </div>
+                    </div>
+                    <ul class="feature-list">
+                        <li><span class="feature-icon">🏛️</span><strong>学术平台进阶：</strong>2006年被授予"设计学"和"工业设计工程"硕士点；2019年获批"山东省一流本科专业建设点"；2021年正式获批"国家级一流本科专业建设点"，并拥有设计学一级硕士学位授权点和设计专业硕士学位授权点。</li>
+                        <li><span class="feature-icon">🎯</span><strong>学科实力认可：</strong>2009年获批山东省"环境艺术与建筑设计"重点学科；2016年获批山东省高水平应用型"建筑与环境设计"专业群。</li>
+                        <li><span class="feature-icon">📖</span><strong>课程建设成果：</strong>获批三门山东省一流本科课程建设点。</li>
+                        <li><span class="feature-icon">🏆</span><strong>权威排名表现：</strong>在2023年软科中国大学专业排名中，本专业获评A类专业，彰显了卓越的行业影响力与社会声誉。</li>
+                    </ul>
+                </div>
+
+                <div class="content-block alt">
+                    <div class="block-icon">🎓</div>
+                    <h2>培养目标</h2>
+                    <div class="content-divider"></div>
+                    <p>本专业致力于培养德、智、体、美、劳全面发展，具备扎实的环境设计专业理论基础、卓越的创新思维能力和工程实践能力，并拥有开阔国际视野的高素质应用型研究型人才。学生将能够适应智慧社会与商业市场的快速发展需求，系统掌握室内外人居环境设计、项目管理和设计研究方法，具备解决复杂环境问题的能力。</p>
+                    <p class="emphasis-text">毕业生不仅能在建筑设计院所、景观设计公司、房地产开发企业等机构从事设计规划与工程管理工作，还能在文化遗产保护、城市更新、乡村振兴等领域进行深入研究与创新创业，成为引领未来人居环境高质量发展的中坚力量。</p>
+                </div>
+
+                <div class="content-block">
+                    <div class="block-icon">✨</div>
+                    <h2>专业特色</h2>
+                    <div class="content-divider"></div>
+                    <p class="lead-text">本专业依托学校建筑学、土木工程等强势学科，形成了"艺工结合"这一最鲜明的办学特色。</p>
+                    <ul class="feature-list">
+                        <li><span class="feature-icon">🎨</span><strong>鲜明的"艺工结合"特色：</strong>将深厚的艺术人文素养与严谨的建筑工程技术深度融合，使学生不仅具备卓越的审美判断和设计创意，更掌握扎实的工程技术、材料工艺和项目管理知识。</li>
+                        <li><span class="feature-icon">🤝</span><strong>产学研协同育人模式：</strong>打造"专业实验室+实践基地+校企合作联盟"的立体化育人平台，推行"项目制工作坊"教学模式，实现"真题真做"的实战化培养。</li>
+                        <li><span class="feature-icon">🚀</span><strong>前沿的学科交叉方向：</strong>纵向深耕适老化生态设计、建筑遗产保护再利用、文化景观虚拟再生、景观保护与更新等前沿领域；横向打通生成式人工智能(AIGC)技术，开设数字孪生设计、智能交互与环境沉浸式技术等前沿课程，培养具备科技素养的系统设计人才。</li>
+                        <li><span class="feature-icon">🏢</span><strong>产教融合共同体建设：</strong>与行业龙头企业(如海信、融创、德才等)共建"适老化设计研究院"、"数字城市研究中心"等产教协同平台，将企业真实项目与市场需求引入教学全过程，形成"需求引领、学科交叉、产教协同、系统创新"的特色发展模式。</li>
+                    </ul>
+                </div>
+
+                <div class="content-block alt">
+                    <div class="block-icon">📋</div>
+                    <h2>课程体系</h2>
+                    <div class="content-divider"></div>
+                    <p class="lead-text">本专业构建了"进阶式能力培养矩阵"，形成从基础到前沿、从理论到实践的完整能力培养体系。</p>
+                    <div class="curriculum-matrix">
+                        <div class="matrix-item">
+                            <div class="matrix-icon">🎨</div>
+                            <h4>核心基础层</h4>
+                            <p>构成基础、造型基础、设计认知、设计初步、综合设计Ⅰ-Ⅳ</p>
+                        </div>
+                        <div class="matrix-item">
+                            <div class="matrix-icon">🏠</div>
+                            <h4>专业能力层</h4>
+                            <p>室内与景观双方向培养，居住、商业、展陈、公园、滨海设计</p>
+                        </div>
+                        <div class="matrix-item">
+                            <div class="matrix-icon">🔨</div>
+                            <h4>实践能力层</h4>
+                            <p>美术实习、设计调研、课程设计、设计采风、综合实习、毕业设计</p>
+                        </div>
+                        <div class="matrix-item">
+                            <div class="matrix-icon">🌐</div>
+                            <h4>前沿拓展层</h4>
+                            <p>虚拟空间营造、AIGC创新设计、数字孪生技术</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-block">
+                    <div class="block-icon">💼</div>
+                    <h2>就业方向</h2>
+                    <div class="content-divider"></div>
+                    <div class="career-grid">
+                        <div class="career-item">
+                            <div class="career-icon">🏛️</div>
+                            <h4>建筑设计研究院</h4>
+                        </div>
+                        <div class="career-item">
+                            <div class="career-icon">🏢</div>
+                            <h4>室内装饰设计公司</h4>
+                        </div>
+                        <div class="career-item">
+                            <div class="career-icon">🌳</div>
+                            <h4>景观设计公司</h4>
+                        </div>
+                        <div class="career-item">
+                            <div class="career-icon">🏘️</div>
+                            <h4>房地产公司</h4>
+                        </div>
+                        <div class="career-item">
+                            <div class="career-icon">🏛️</div>
+                            <h4>文化遗产保护</h4>
+                        </div>
+                        <div class="career-item">
+                            <div class="career-icon">🏙️</div>
+                            <h4>城市更新与乡村振兴</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="virtual-gallery scroll-animate env-design-gallery">
+        <div class="container">
+            <div class="section-title-wrap">
+                <h2>专业方向 · 作品展示</h2>
+            </div>
+
+            <div class="gallery-zone">
+                <div class="zone-label">
+                    <span class="zone-line"></span>
+                    <span class="zone-name">室内设计方向</span>
+                    <span class="zone-line"></span>
+                </div>
+                <div class="gallery-grid">
+                    <div class="gallery-artwork">
+                        <div class="artwork-frame hover-lift glow-border">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=现代简约风格客厅设计，开放式布局，大落地窗，木质家具，绿植装饰，石材地面，暖色调灯光，专业室内设计效果图，高质量渲染，4:3比例&image_size=square_hd" alt="室内设计 · 现代简约客厅" class="carousel-img active">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=现代开放式厨房设计，岛台设计，木质橱柜，石材台面，大窗户自然采光，绿植点缀，专业室内设计效果图，高质量渲染，4:3比例&image_size=square_hd" alt="室内设计 · 现代厨房空间" class="carousel-img">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=温馨舒适的卧室设计，木质大床，柔和暖色调灯光，落地窗，简约装饰，专业室内设计效果图，高质量渲染，4:3比例&image_size=square_hd" alt="室内设计 · 温馨卧室空间" class="carousel-img">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=现代商业空间设计，开放办公区，玻璃隔断，绿植墙，现代办公家具，柔和灯光，专业室内设计效果图，高质量渲染，4:3比例&image_size=square_hd" alt="室内设计 · 现代办公空间" class="carousel-img">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=精品酒店大堂设计，现代奢华风格，大理石地面，艺术吊灯，舒适沙发区，绿植点缀，专业室内设计效果图，高质量渲染，4:3比例&image_size=square_hd" alt="室内设计 · 精品酒店大堂" class="carousel-img">
+                            <div class="artwork-carousel-indicator"></div>
+                        </div>
+                        <div class="artwork-info">
+                            <h3>室内设计</h3>
+                            <p class="artwork-title">— 空间叙事 · 人居美学 —</p>
+                            <p class="artwork-author">室内设计方向聚焦于<strong>居住空间、商业空间、展陈空间、办公空间</strong>等室内环境的系统设计与研究。学生将系统学习人体工程学、材料与构造、空间与光影、色彩与陈设等核心知识，掌握从概念方案到施工图深化的完整设计流程。通过<strong>"项目制工作坊"教学模式，学生参与真实商业项目，培养解决复杂空间设计问题的综合能力。毕业生可在室内装饰设计公司、建筑设计院、房地产公司等机构从事室内设计、软装设计、展陈设计等工作。</p>
+                            <span class="artwork-tag">居住空间 · 商业空间 · 展陈设计 · 办公空间 · 酒店设计</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-zone">
+                <div class="zone-label">
+                    <span class="zone-line"></span>
+                    <span class="zone-name">景观设计方向</span>
+                    <span class="zone-line"></span>
+                </div>
+                <div class="gallery-grid">
+                    <div class="gallery-artwork">
+                        <div class="artwork-frame hover-lift glow-border">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=现代城市公园景观设计，丰富的绿植层次，木质步道，水景设计，现代景观亭，自然光影，专业景观设计效果图，高质量渲染，4:3比例&image_size=square_hd" alt="景观设计 · 城市公园" class="carousel-img active">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=现代居住区景观设计，中央绿地，儿童活动区，木质廊架，丰富植被层次，自然光影，专业景观设计效果图，高质量渲染，4:3比例&image_size=square_hd" alt="景观设计 · 居住区景观" class="carousel-img">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=滨海景观设计，木质步道，观海平台，丰富的滨海植被，自然海岸元素，夕阳温暖光线，专业景观设计效果图，高质量渲染，4:3比例&image_size=square_hd" alt="景观设计 · 滨海空间" class="carousel-img">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=现代广场景观设计，大面积铺装，特色水景设计，现代景观灯，景观座椅，丰富的绿植层次，专业景观设计效果图，高质量渲染，4:3比例&image_size=square_hd" alt="景观设计 · 城市广场" class="carousel-img">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=生态湿地公园景观设计，自然水体，水生植物，木栈道，生态栖息地，自然生态恢复，专业景观设计效果图，高质量渲染，4:3比例&image_size=square_hd" alt="景观设计 · 生态湿地" class="carousel-img">
+                            <div class="artwork-carousel-indicator"></div>
+                        </div>
+                        <div class="artwork-info">
+                            <h3>景观设计</h3>
+                            <p class="artwork-title">— 天地造景 · 生态共生 —</p>
+                            <p class="artwork-author">景观设计方向涵盖<strong>城市公园、居住区景观、滨海空间、城市广场、生态湿地</strong>等公共与私域景观的系统规划与设计。依托青岛理工大学的地理优势，本方向特别注重<strong>滨海景观与生态设计</strong>研究。学生将系统学习景观生态学、植物造景技术、景观材料与构造、景观工程与管理等核心课程。通过真实项目驱动的教学模式让学生在实践中掌握从场地分析、概念方案、详细设计到施工图的完整景观设计流程。毕业生可在景观设计公司、城市规划院、旅游规划设计单位等机构工作。</p>
+                            <span class="artwork-tag">公园设计 · 居住区景观 · 滨海景观 · 广场设计 · 生态湿地</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-zone">
+                <div class="zone-label">
+                    <span class="zone-line"></span>
+                    <span class="zone-name">适老化与建筑遗产方向</span>
+                    <span class="zone-line"></span>
+                </div>
+                <div class="gallery-grid">
+                    <div class="gallery-artwork">
+                        <div class="artwork-frame hover-lift glow-border">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=适老化设计空间，老年友好居住空间，无障碍设计，木质扶手座椅，宽敞通道，温暖灯光，人性化细节，专业室内设计效果图，高质量渲染，4:3比例&image_size=square_hd" alt="适老化设计 · 老年友好空间" class="carousel-img active">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=历史建筑保护与更新，传统老建筑改造，保留传统建筑元素与现代功能融合，木质结构与现代材料对话，温暖侧光，专业建筑设计效果图，高质量渲染，4:3比例&image_size=square_hd" alt="建筑遗产 · 历史建筑更新" class="carousel-img">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=文化景观虚拟再生，传统村落景观数字化复原，VR/AR 技术展示历史文化，古建筑虚拟游览，专业建筑设计效果图，高质量渲染，4:3比例&image_size=square_hd" alt="数字技术 · 文化景观虚拟再生" class="carousel-img">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=乡村振兴环境设计，传统村落更新改造，保留历史风貌提升基础设施，美丽乡村景观设计，专业建筑设计效果图，高质量渲染，4:3比例&image_size=square_hd" alt="乡村振兴 · 传统村落更新" class="carousel-img">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=老年活动中心设计，开放公共活动空间，舒适休息区，绿植环境，无障碍设施，温暖自然光线，专业建筑设计效果图，高质量渲染，4:3比例&image_size=square_hd" alt="适老化设计 · 老年活动中心" class="carousel-img">
+                            <div class="artwork-carousel-indicator"></div>
+                        </div>
+                        <div class="artwork-info">
+                            <h3>适老化与建筑遗产</h3>
+                            <p class="artwork-title">— 温情设计 · 文化传承 —</p>
+                            <p class="artwork-author">本方向是环境设计专业的<strong>特色前沿方向</strong>，依托与海信、融创、德才等行业龙头共建的"适老化设计研究院"等产教协同平台。纵向深耕<strong>适老化生态设计、建筑遗产保护再利用、文化景观虚拟再生、景观保护与更新</strong>等前沿领域；横向打通<strong>生成式人工智能(AIGC)技术</strong>，培养具备科技素养的系统设计人才。学生将学习适老化设计原理、历史建筑保护技术、数字孪生技术、虚拟空间营造等前沿课程。毕业生可在文化遗产保护机构、城市更新部门、适老化设计研究单位、养老地产等领域从事设计研究与创新创业工作。</p>
+                            <span class="artwork-tag">适老化设计 · 建筑遗产 · 数字孪生 · 虚拟再生 · 乡村振兴</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-zone">
+                <div class="zone-label">
+                    <span class="zone-line"></span>
+                    <span class="zone-name">数字创新方向</span>
+                    <span class="zone-line"></span>
+                </div>
+                <div class="gallery-grid">
+                    <div class="gallery-artwork">
+                        <div class="artwork-frame hover-lift glow-border">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=数字孪生城市设计，科技感建筑空间，AR/VR 技术应用，虚拟与现实融合的空间体验，蓝色科技色调，未来感建筑设计，专业设计效果图，高质量渲染，4:3比例&image_size=square_hd" alt="数字创新 · 数字孪生设计" class="carousel-img active">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=AIGC 辅助设计，人工智能生成的建筑空间概念图，未来感室内设计，科技感装饰元素，智能化空间设计，专业设计效果图，高质量渲染，4:3比例&image_size=square_hd" alt="数字创新 · AIGC 创新设计" class="carousel-img">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=沉浸式空间设计，VR 沉浸式体验空间，曲面屏幕，互动投影，多媒体技术，未来感设计空间，专业建筑设计效果图，高质量渲染，4:3比例&image_size=square_hd" alt="数字创新 · 智能交互空间" class="carousel-img">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=虚拟空间营造，虚拟展馆设计，赛博朋克风格未来空间，发光线条装饰，数字化界面设计，专业建筑设计效果图，高质量渲染，4:3比例&image_size=square_hd" alt="数字创新 · 虚拟空间营造" class="carousel-img">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=智慧城市公共空间设计，智能交互设施，LED 屏幕墙，动态灯光系统，绿色能源景观，科技感建筑设计，专业设计效果图，高质量渲染，4:3比例&image_size=square_hd" alt="数字创新 · 智慧城市空间" class="carousel-img">
+                            <div class="artwork-carousel-indicator"></div>
+                        </div>
+                        <div class="artwork-info">
+                            <h3>数字创新设计</h3>
+                            <p class="artwork-title">— AI赋能 · 未来已来 —</p>
+                            <p class="artwork-author">数字创新方向是本专业面向未来的<strong>前沿交叉方向</strong>，聚焦<strong>生成式人工智能(AIGC)、数字孪生技术、智能交互与环境沉浸式技术、虚拟空间营造</strong>等前沿领域。本方向将设计学与计算机科学深度融合，培养具备科技素养的系统设计人才。学生将学习 AIGC 创新设计、数字孪生技术、虚拟空间营造、智能交互系统、沉浸式空间设计等前沿课程，掌握从数字概念设计到虚拟现实呈现的完整数字设计流程。通过与行业龙头企业的产教融合项目，学生在真实项目中学习和应用数字创新设计。毕业生可在数字设计公司、数字媒体机构、VR/AR 科技公司、数字城市研究中心等新兴领域从事数字设计与研究工作。</p>
+                            <span class="artwork-tag">AIGC 设计 · 数字孪生 · VR/AR · 虚拟空间 · 智能交互</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 青岛理工大学艺术与设计学院 版权所有</p>
+        </div>
+    </footer>
+    <script>
+(function(){
+    var SKIP_CLASSES = ['logo', 'lightbox-img'];
+
+    function initTheme() {
+        var saved = null;
+        try { saved = localStorage.getItem('theme'); } catch(e) {}
+        var theme = 'light';
+        if (saved === 'dark' || saved === 'light') {
+            theme = saved;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            theme = 'dark';
+        }
+        applyTheme(theme);
+        var btn = document.getElementById('theme-toggle');
+        if (btn) {
+            btn.onclick = function() {
+                var current = document.documentElement.getAttribute('data-theme') || 'light';
+                var next = current === 'dark' ? 'light' : 'dark';
+                applyTheme(next);
+                try { localStorage.setItem('theme', next); } catch(e) {}
+            };
+        }
+    }
+    function applyTheme(theme) {
+        if (theme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+            document.documentElement.removeAttribute('data-theme');
+        }
+        var btn = document.getElementById('theme-toggle');
+        if (btn) {
+            btn.innerHTML = theme === 'dark' ? '☀️' : '🌙';
+            btn.title = theme === 'dark' ? '切换到浅色模式' : '切换到深色模式';
+        }
+    }
+
+    function createLightbox() {
+        if (document.getElementById('__lb')) return;
+        var lb = document.createElement('div');
+        lb.id = '__lb';
+        lb.style.cssText = 'display:none;position:fixed;z-index:2147483647;left:0;top:0;width:100%;height:100%;background-color:rgba(0,0,0,0.93);';
+        lb.innerHTML =
+            '<span id="__lb_close" style="position:fixed;top:20px;right:20px;color:#fff;font-size:36px;cursor:pointer;background:rgba(255,255,255,0.1);border:2px solid rgba(255,255,255,0.25);border-radius:50%;width:52px;height:52px;line-height:48px;text-align:center;user-select:none;z-index:2147483647;">&times;</span>' +
+            '<span id="__lb_prev" style="position:fixed;left:20px;top:50%;margin-top:-26px;color:#fff;font-size:36px;cursor:pointer;background:rgba(255,255,255,0.1);border:2px solid rgba(255,255,255,0.25);border-radius:50%;width:52px;height:52px;line-height:48px;text-align:center;user-select:none;z-index:2147483647;display:none;">&#10094;</span>' +
+            '<span id="__lb_next" style="position:fixed;right:20px;top:50%;margin-top:-26px;color:#fff;font-size:36px;cursor:pointer;background:rgba(255,255,255,0.1);border:2px solid rgba(255,255,255,0.25);border-radius:50%;width:52px;height:52px;line-height:48px;text-align:center;user-select:none;z-index:2147483647;display:none;">&#10095;</span>' +
+            '<div id="__lb_content" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;max-width:92vw;max-height:88vh;">' +
+                '<img id="__lb_img" style="max-width:90vw;max-height:82vh;border-radius:10px;box-shadow:0 0 60px rgba(180,83,9,0.25),0 20px 60px rgba(0,0,0,0.5);display:block;margin:0 auto;" src="" alt="">' +
+                '<div id="__lb_cap" style="color:#fef3c7;font-size:16px;margin-top:18px;font-family:Noto Serif SC,Microsoft YaHei,serif;letter-spacing:2px;text-shadow:0 2px 10px rgba(0,0,0,0.6);"></div>' +
+            '</div>';
+        document.body.appendChild(lb);
+        var curIdx = 0;
+        var curList = [];
+        function show() {
+            document.getElementById('__lb_img').src = curList[curIdx].src;
+            document.getElementById('__lb_cap').innerHTML = curList[curIdx].alt || '';
+            document.getElementById('__lb_prev').style.display = curList.length > 1 ? 'block' : 'none';
+            document.getElementById('__lb_next').style.display = curList.length > 1 ? 'block' : 'none';
+        }
+        function open() { document.body.style.overflow = 'hidden'; document.getElementById('__lb').style.display = 'block'; }
+        function close() { document.getElementById('__lb').style.display = 'none'; document.body.style.overflow = ''; }
+        function prev() { curIdx = (curIdx - 1 + curList.length) % curList.length; show(); }
+        function next() { curIdx = (curIdx + 1) % curList.length; show(); }
+        document.getElementById('__lb_close').onclick = close;
+        document.getElementById('__lb_prev').onclick = function(e){ e.stopPropagation(); prev(); };
+        document.getElementById('__lb_next').onclick = function(e){ e.stopPropagation(); next(); };
+        lb.onclick = function(e){ if (e.target === lb) close(); };
+        document.addEventListener('keydown', function(e){
+            if (document.getElementById('__lb').style.display !== 'block') return;
+            if (e.key === 'Escape') close();
+            else if (e.key === 'ArrowLeft') prev();
+            else if (e.key === 'ArrowRight') next();
+        });
+        window.__openLightbox = function(img, list, idx){
+            curList = list; curIdx = idx; show(); open();
+        };
+    }
+    function shouldSkip(img) {
+        for (var i = 0; i < SKIP_CLASSES.length; i++) {
+            if (img.classList && img.classList.contains(SKIP_CLASSES[i])) return true;
+        }
+        if (img.className) {
+            for (var j = 0; j < SKIP_CLASSES.length; j++) {
+                if (img.className.indexOf(SKIP_CLASSES[j]) !== -1) return true;
+            }
+        }
+        return false;
+    }
+    function findCarouselContainer(img) {
+        var el = img.parentElement; var depth = 0;
+        while (el && depth < 8) {
+            if (el.classList && (el.classList.contains('hero-image-container') || el.classList.contains('artwork-frame'))) return el;
+            el = el.parentElement; depth++;
+        }
+        return null;
+    }
+    function bindImages() {
+        var imgs = document.getElementsByTagName('img');
+        for (var i = 0; i < imgs.length; i++) {
+            var img = imgs[i];
+            if (shouldSkip(img)) continue;
+            if (img.closest && img.closest('a')) continue;
+            if (img.parentElement && img.parentElement.tagName === 'A') continue;
+            img.style.cursor = 'zoom-in';
+            (function(currImg){
+                currImg.onclick = function(e) {
+                    e.preventDefault(); e.stopPropagation();
+                    if (currImg.className && currImg.className.indexOf('carousel-img') !== -1) {
+                        var container = findCarouselContainer(currImg);
+                        if (container) {
+                            var cImgs = container.getElementsByTagName('img');
+                            var list = [];
+                            for (var k = 0; k < cImgs.length; k++) {
+                                if (cImgs[k].className.indexOf('carousel-img') !== -1) list.push(cImgs[k]);
+                            }
+                            var idx = -1;
+                            for (var m = 0; m < list.length; m++) { if (list[m] === currImg) { idx = m; break; } }
+                            if (idx === -1) idx = 0;
+                            window.__openLightbox(currImg, list, idx); return;
+                        }
+                    }
+                    var all = document.getElementsByTagName('img');
+                    var regular = [];
+                    for (var n = 0; n < all.length; n++) {
+                        var test = all[n];
+                        if (shouldSkip(test)) continue;
+                        if (test.closest && test.closest('a')) continue;
+                        if (test.parentElement && test.parentElement.tagName === 'A') continue;
+                        if (test.className && test.className.indexOf('carousel-img') !== -1 && !test.classList.contains('active')) continue;
+                        regular.push(test);
+                    }
+                    var rIdx = -1;
+                    for (var p = 0; p < regular.length; p++) { if (regular[p] === currImg) { rIdx = p; break; } }
+                    if (rIdx === -1) rIdx = 0;
+                    window.__openLightbox(currImg, regular, rIdx);
+                };
+            })(img);
+        }
+    }
+    function initScrollAnimations() {
+        var progressBar = document.createElement('div');
+        progressBar.className = 'scroll-progress-bar';
+        document.body.appendChild(progressBar);
+
+        var updateProgress = function() {
+            var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            var scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            var progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+            progressBar.style.width = progress + '%';
+        };
+
+        var galleryGrids = document.querySelectorAll('.gallery-grid');
+        for (var g = 0; g < galleryGrids.length; g++) {
+            var gridChildren = galleryGrids[g].querySelectorAll('.gallery-artwork, .info-card, .program-card');
+            for (var c = 0; c < gridChildren.length; c++) {
+                if (c % 2 === 0) {
+                    gridChildren[c].classList.add('scroll-animate-left');
+                } else {
+                    gridChildren[c].classList.add('scroll-animate-right');
+                }
+                if (c < 6) {
+                    gridChildren[c].classList.add('delay-' + (c + 1));
+                }
+            }
+        }
+
+        var observer = new IntersectionObserver(function(entries) {
+            for (var i = 0; i < entries.length; i++) {
+                if (entries[i].isIntersecting) {
+                    entries[i].target.classList.add('animate-active');
+                }
+            }
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -80px 0px'
+        });
+
+        var animatedSelectors = '.scroll-animate, .scroll-animate-left, .scroll-animate-right, .scroll-animate-scale, .scroll-animate-fade, .scroll-animate-img';
+        var allAnimated = document.querySelectorAll(animatedSelectors);
+        for (var g = 0; g < allAnimated.length; g++) {
+            observer.observe(allAnimated[g]);
+        }
+
+        var parallaxElements = document.querySelectorAll('.parallax');
+        var handleParallax = function() {
+            for (var p = 0; p < parallaxElements.length; p++) {
+                var rect = parallaxElements[p].getBoundingClientRect();
+                var offset = (window.innerHeight - rect.top) * 0.05;
+                parallaxElements[p].style.transform = 'translateY(' + (-offset) + 'px)';
+            }
+        };
+
+        window.addEventListener('scroll', function() {
+            updateProgress();
+            if (parallaxElements.length > 0) handleParallax();
+        }, { passive: true });
+
+        updateProgress();
+    }
+
+    function initSakura() {
+        var container = document.createElement('div');
+        container.className = 'sakura-container';
+        document.body.appendChild(container);
+
+        var petalCount = 20;
+        for (var i = 0; i < petalCount; i++) {
+            var petal = document.createElement('div');
+            petal.className = 'petal';
+            petal.style.left = Math.random() * 100 + '%';
+            petal.style.animationDuration = (8 + Math.random() * 8) + 's';
+            petal.style.animationDelay = Math.random() * 10 + 's';
+            petal.style.width = (10 + Math.random() * 12) + 'px';
+            petal.style.height = petal.style.width;
+            petal.style.opacity = 0.3 + Math.random() * 0.5;
+            container.appendChild(petal);
+        }
+    }
+
+    function initFireflies() {
+        var sections = document.querySelectorAll('.program-detail, .virtual-gallery, .intro-content');
+        for (var s = 0; s < sections.length; s++) {
+            sections[s].style.position = 'relative';
+            sections[s].style.overflow = 'hidden';
+            for (var f = 0; f < 6; f++) {
+                var firefly = document.createElement('div');
+                firefly.className = 'firefly';
+                firefly.style.left = Math.random() * 100 + '%';
+                firefly.style.top = Math.random() * 100 + '%';
+                firefly.style.animationDuration = (6 + Math.random() * 6) + 's';
+                firefly.style.animationDelay = Math.random() * 4 + 's';
+                sections[s].appendChild(firefly);
+            }
+        }
+    }
+
+    function initCounters() {
+        var counters = document.querySelectorAll('.counter');
+        for (var i = 0; i < counters.length; i++) {
+            (function(counter) {
+                var target = parseInt(counter.getAttribute('data-target'));
+                var duration = 2000;
+                var step = target / (duration / 16);
+                var current = 0;
+                var started = false;
+
+                var observer = new IntersectionObserver(function(entries) {
+                    if (entries[0].isIntersecting && !started) {
+                        started = true;
+                        var interval = setInterval(function() {
+                            current += step;
+                            if (current >= target) {
+                                current = target;
+                                clearInterval(interval);
+                            }
+                            counter.textContent = Math.floor(current);
+                        }, 16);
+                    }
+                }, { threshold: 0.5 });
+
+                observer.observe(counter);
+            })(counters[i]);
+        }
+    }
+
+    function initTypewriter() {
+        var elements = document.querySelectorAll('.typewriter');
+        for (var i = 0; i < elements.length; i++) {
+            (function(el) {
+                var text = el.getAttribute('data-text') || el.textContent;
+                el.textContent = '';
+                var cursor = document.createElement('span');
+                cursor.className = 'typewriter-cursor';
+                el.appendChild(cursor);
+
+                var index = 0;
+                var speed = 80;
+
+                var type = function() {
+                    if (index < text.length) {
+                        el.insertBefore(document.createTextNode(text.charAt(index)), cursor);
+                        index++;
+                        setTimeout(type, speed + Math.random() * 50);
+                    }
+                };
+
+                var observer = new IntersectionObserver(function(entries) {
+                    if (entries[0].isIntersecting) {
+                        type();
+                        observer.disconnect();
+                    }
+                }, { threshold: 0.5 });
+
+                observer.observe(el);
+            })(elements[i]);
+        }
+    }
+
+    function initSparkles() {
+        var cards = document.querySelectorAll('.artwork-frame, .info-card');
+        for (var c = 0; c < cards.length; c++) {
+            (function(card) {
+                card.addEventListener('mouseenter', function() {
+                    for (var s = 0; s < 5; s++) {
+                        var sparkle = document.createElement('div');
+                        sparkle.className = 'sparkle';
+                        sparkle.style.left = (20 + Math.random() * 60) + '%';
+                        sparkle.style.top = (20 + Math.random() * 60) + '%';
+                        sparkle.style.animationDelay = (Math.random() * 0.5) + 's';
+                        card.style.position = 'relative';
+                        card.appendChild(sparkle);
+                        setTimeout(function() {
+                            if (sparkle.parentNode) sparkle.parentNode.removeChild(sparkle);
+                        }, 2000);
+                    }
+                });
+            })(cards[c]);
+        }
+    }
+
+    function initRippleEffect() {
+        var rippleElements = document.querySelectorAll('.nav-link, .artwork-frame');
+        for (var i = 0; i < rippleElements.length; i++) {
+            rippleElements[i].classList.add('ripple-effect');
+            rippleElements[i].addEventListener('click', function(e) {
+                var rect = this.getBoundingClientRect();
+                var ripple = document.createElement('span');
+                ripple.className = 'ripple';
+                var size = Math.max(rect.width, rect.height);
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+                ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+                this.appendChild(ripple);
+                setTimeout(function() {
+                    if (ripple.parentNode) ripple.parentNode.removeChild(ripple);
+                }, 800);
+            });
+        }
+    }
+
+    function init() {
+        initTheme();
+        createLightbox();
+        bindImages();
+        var containers = document.querySelectorAll('.hero-image-container, .artwork-frame');
+        for (var c = 0; c < containers.length; c++) {
+            (function(container) {
+                var imgs = container.getElementsByClassName('carousel-img');
+                if (imgs.length > 1) {
+                    var indicator = container.querySelector('.artwork-carousel-indicator');
+                    if (indicator) {
+                        for (var d = 0; d < imgs.length; d++) {
+                            var dot = document.createElement('div');
+                            dot.className = 'dot' + (d === 0 ? ' active' : '');
+                            indicator.appendChild(dot);
+                        }
+                    }
+                    var idx = 0;
+                    var interval = 5000;
+                    if (container.classList.contains('hero-image-container')) interval = 4000;
+                    setInterval(function() {
+                        for (var j = 0; j < imgs.length; j++) imgs[j].classList.remove('active');
+                        var dots = container.querySelectorAll('.artwork-carousel-indicator .dot');
+                        for (var k = 0; k < dots.length; k++) dots[k].classList.remove('active');
+                        idx = (idx + 1) % imgs.length;
+                        imgs[idx].classList.add('active');
+                        if (dots[idx]) dots[idx].classList.add('active');
+                    }, interval);
+                }
+            })(containers[c]);
+        }
+        initScrollAnimations();
+        initSakura();
+        initFireflies();
+        initCounters();
+        initTypewriter();
+        initSparkles();
+        initRippleEffect();
+        initCareerModal();
+        initSideNav();
+    }
+
+    function initSideNav() {
+        var navItems = document.querySelectorAll('.side-nav-item');
+        if (!navItems.length) return;
+
+        var sections = [];
+        for (var i = 0; i < navItems.length; i++) {
+            var targetId = navItems[i].getAttribute('data-target');
+            var section = document.getElementById(targetId);
+            if (section) {
+                sections.push({ id: targetId, el: section, navItem: navItems[i] });
+            }
+        }
+
+        function setActive(id) {
+            for (var i = 0; i < navItems.length; i++) {
+                navItems[i].classList.remove('active');
+            }
+            for (var i = 0; i < sections.length; i++) {
+                if (sections[i].id === id) {
+                    sections[i].navItem.classList.add('active');
+                    break;
+                }
+            }
+        }
+
+        function onScroll() {
+            var scrollY = window.scrollY + window.innerHeight * 0.4;
+            var currentId = sections[0].id;
+            for (var i = 0; i < sections.length; i++) {
+                if (sections[i].el.offsetTop <= scrollY) {
+                    currentId = sections[i].id;
+                }
+            }
+            setActive(currentId);
+        }
+
+        for (var i = 0; i < navItems.length; i++) {
+            navItems[i].addEventListener('click', function() {
+                var targetId = this.getAttribute('data-target');
+                var targetEl = document.getElementById(targetId);
+                if (targetEl) {
+                    var top = targetEl.offsetTop - 80;
+                    window.scrollTo({ top: top, behavior: 'smooth' });
+                }
+            });
+        }
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+    }
+
+    var CAREER_DATA = {
+        '建筑设计研究院': {
+            subtitle: 'Architectural Design Institute',
+            icon: '🏛️',
+            desc: '毕业生可进入各类建筑设计研究院，从事建筑方案设计、施工图深化设计、建筑性能分析等工作。参与从概念方案到施工落地的完整建筑设计流程，与结构、给排水、暖通等多专业协同合作。',
+            features: ['建筑方案设计', '施工图设计', '建筑性能分析', 'BIM建模', '项目协同管理', '施工现场配合']
+        },
+        '室内装饰设计公司': {
+            subtitle: 'Interior Design Company',
+            icon: '🏢',
+            desc: '在室内装饰设计公司担任室内设计师，负责居住空间、商业空间、办公空间、酒店空间等各类室内环境的设计工作。涵盖方案概念设计、效果图表现、材料选型、软装陈设、施工图深化等全流程。',
+            features: ['居住空间设计', '商业空间设计', '办公空间设计', '酒店会所设计', '软装陈设设计', '展陈空间设计']
+        },
+        '景观设计公司': {
+            subtitle: 'Landscape Design Firm',
+            icon: '🌳',
+            desc: '进入景观设计公司从事景观规划与设计工作，参与城市公园、居住区景观、商业景观、市政绿地、滨水景观等各类景观项目。掌握从场地分析、方案设计到植物配置、施工图设计的完整技能。',
+            features: ['城市公园设计', '居住区景观', '商业景观设计', '市政绿地规划', '植物配置设计', '滨水生态设计']
+        },
+        '房地产公司': {
+            subtitle: 'Real Estate Company',
+            icon: '🏘️',
+            desc: '在房地产企业的设计部门担任设计师或设计管理岗位，负责地产项目的设计把控与协调。对接设计院与施工方，把控产品设计品质，参与产品定位、设计优化、成本控制等关键环节。',
+            features: ['产品设计管理', '设计品质把控', '设计院对接', '成本优化控制', '示范区设计', '精装房研发']
+        },
+        '文化遗产保护': {
+            subtitle: 'Cultural Heritage Conservation',
+            icon: '🏛️',
+            desc: '在文物保护单位、古建筑设计院从事历史建筑保护与更新设计工作。运用传统工艺与现代技术相结合的方法，对历史建筑进行测绘、修缮、活化利用，传承和保护珍贵的建筑文化遗产。',
+            features: ['古建筑测绘', '文物建筑修缮', '历史街区更新', '传统工艺研究', '保护规划编制', '活化利用设计']
+        },
+        '城市更新与乡村振兴': {
+            subtitle: 'Urban Renewal & Rural Revitalization',
+            icon: '🏙️',
+            desc: '投身城市更新与乡村振兴领域，参与老旧小区改造、城中村更新、美丽乡村建设、特色小镇规划等项目。从人居环境改善出发，综合运用建筑、景观、规划等多学科知识，推动城乡高质量发展。',
+            features: ['老旧小区改造', '城中村更新', '美丽乡村建设', '特色小镇规划', '田园综合体', '公共空间活化']
+        }
+    };
+
+    function initCareerModal() {
+        var modal = document.getElementById('career-modal');
+        if (!modal) return;
+
+        var overlay = modal.querySelector('.modal-overlay');
+        var closeBtn = modal.querySelector('.modal-close');
+        var iconWrap = document.getElementById('career-modal-icon');
+        var titleEl = document.getElementById('career-modal-title');
+        var subtitleEl = document.getElementById('career-modal-subtitle');
+        var descEl = document.getElementById('career-modal-desc');
+        var featuresEl = document.getElementById('career-modal-features');
+
+        function openCareer(item) {
+            var title = item.querySelector('h4').textContent.trim();
+            var data = CAREER_DATA[title];
+            if (!data) return;
+
+            if (iconWrap) {
+                iconWrap.innerHTML = '<div style="font-size:80px;">' + data.icon + '</div>';
+            }
+            if (titleEl) titleEl.textContent = title;
+            if (subtitleEl) subtitleEl.textContent = data.subtitle;
+            if (descEl) descEl.innerHTML = '<p>' + data.desc + '</p>';
+
+            if (featuresEl && data.features) {
+                var html = '<h4>职业方向</h4><ul>';
+                for (var i = 0; i < data.features.length; i++) {
+                    html += '<li>' + data.features[i] + '</li>';
+                }
+                html += '</ul>';
+                featuresEl.innerHTML = html;
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCareer() {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        var items = document.querySelectorAll('.career-item');
+        for (var i = 0; i < items.length; i++) {
+            items[i].style.cursor = 'pointer';
+            items[i].addEventListener('click', function() {
+                openCareer(this);
+            });
+        }
+
+        if (overlay) overlay.addEventListener('click', closeCareer);
+        if (closeBtn) closeBtn.addEventListener('click', closeCareer);
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                closeCareer();
+            }
+        });
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else { init(); }
+    setTimeout(bindImages, 3000);
+})();
+    </script>
+
+    <div class="side-nav">
+        <div class="side-nav-item active" data-target="hero">
+            <span class="side-nav-dot"></span>
+            <span class="side-nav-label">首页</span>
+        </div>
+        <div class="side-nav-item" data-target="intro">
+            <span class="side-nav-dot"></span>
+            <span class="side-nav-label">专业简介</span>
+        </div>
+        <div class="side-nav-item" data-target="gallery">
+            <span class="side-nav-dot"></span>
+            <span class="side-nav-label">作品展示</span>
+        </div>
+    </div>
+
+    <div id="career-modal" class="artwork-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" aria-label="关闭">&times;</button>
+            <div class="modal-body">
+                <div class="modal-image-wrap" id="career-modal-icon">
+                    <div style="font-size:80px;">💼</div>
+                </div>
+                <div class="modal-info">
+                    <h3 id="career-modal-title"></h3>
+                    <p id="career-modal-subtitle" class="modal-subtitle"></p>
+                    <div id="career-modal-desc" class="modal-desc"></div>
+                    <div id="career-modal-features" class="modal-features"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
