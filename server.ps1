@@ -16,9 +16,9 @@ try {
                 '.html' { $response.ContentType = 'text/html; charset=utf-8' }
                 '.css' { $response.ContentType = 'text/css; charset=utf-8' }
                 '.js' { $response.ContentType = 'application/javascript; charset=utf-8' }
-                '.svg' { $response.ContentType = 'image/svg+xml' }
-                '.png' { $response.ContentType = 'image/png' }
-                '.jpg' { $response.ContentType = 'image/jpeg' }
+                '.svg' { $response.ContentType = 'imagesvg+xml' }
+                '.png' { $response.ContentType = 'imagepng' }
+                '.jpg' { $response.ContentType = 'imagejpeg' }
                 default { $response.ContentType = 'application/octet-stream' }
             }
             $content = [System.IO.File]::ReadAllBytes($filePath)
